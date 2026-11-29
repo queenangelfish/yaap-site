@@ -1,0 +1,4 @@
+# Netlify settings. The finished site lives in public/; there is no build step.
+[build]
+  publish = "public"
+  command = ""

@@ -11,7 +11,7 @@ The site is plain HTML, CSS and images, with no build step at deploy time. On Ne
 
 1. Create a new site from this GitHub repository.
 2. Leave the build command empty.
-3. Set the publish (output) directory to `public`.
+3. Set the publish (output) directory to `public`. On Netlify, `netlify.toml` already sets this.
 
 `public/_redirects` sends the old Squarespace addresses (for example `/who-we-are`, `/creativerelief`, `/s/calming.pdf`) to the new pages, so existing links and search results keep working. Netlify and Cloudflare Pages both read this file. GitHub Pages does not.
 
