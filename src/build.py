@@ -96,6 +96,14 @@ nav>a[aria-current],.drop summary[data-on]{text-decoration:underline;text-decora
 .consent input{width:18px;height:18px;accent-color:#040203}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:900px){.signup{grid-template-columns:minmax(0,1fr)}}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.faq-head{position:sticky;top:96px}
+.faq-list{margin:0}
+.faq-list>div{border-top:1px solid var(--line);padding:22px 0}
+.faq-list>div:first-child{border-top:0;padding-top:0}
+.faq-list dt{font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.01em;margin-bottom:8px}
+.faq-list dd{margin:0}
+@media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
 .contact-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
 @media(max-width:900px){.gallery,.tiers,.next,.contact-box,.podgrid{grid-template-columns:minmax(0,1fr)}.podcover{position:static;max-width:280px}}
 @media(min-width:601px) and (max-width:900px){.gallery,.next{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -267,6 +275,26 @@ page('creative-relief.html', "Creative Relief | You Aren't Alone Project", phero
 </section>
 ''' + nextup([('toolkit.html', 'Toolkit', 'Creative exercises to try at home'), ('growing-community-care.html', 'Growing Community Care', 'Grow your own mental health project'), ('live-art-event.html', 'Live Art Event', 'Our annual gala in Baton Rouge')]))
 
+# Pause FAQ (added Nov 29, 2026)
+PAUSE_FAQ = [
+    ("Isn't the safest choice to ban AI in schools?",
+     'Some districts are pausing student AI while they write new rules. Los Angeles Unified, the country\'s second-largest district, <a href="https://laist.com/news/education/lausd-students-barred-artificial-intelligence-tools">blocked generative AI on student devices</a> this school year while a board committee studies it. A pause can protect students during the school day. But students still use AI at home on their phones and laptops, so they also need habits they can carry with them. None of Pause\'s classroom sessions require AI, so the program works during a ban, and after one ends.'),
+    ("Will AI stop students from learning to think for themselves?",
+     'Parents and teachers in Los Angeles have <a href="https://nbclosangeles.com/news/local/lausd-disables-google-ai-overviews-reviews-google-search/3972510">raised this worry</a>: that AI answers could weaken research skills, make cheating easier and spread wrong information. We share it. Every Pause session starts with the student\'s own ideas, feelings and questions. Students practice slowing down, checking what AI tells them, and noticing when they\'d rather work it out themselves.'),
+    ("Can AI companies be trusted with students' data?",
+     'Families have asked <a href="https://www.edsurge.com/news/google-says-schools-cant-have-search-without-ai-some-are-finding-a-way">who designs these tools and who owns the data</a>. The Pause browser companion is free and isn\'t tied to any AI company. It runs entirely in the student\'s browser, sends nothing anywhere and stores nothing students write.'),
+    ("What about students who use AI at home?",
+     'A school ban only covers school devices. Researchers have pointed out an <a href="https://govtech.com/education/k-12/lausd-temporarily-bans-generative-ai-on-school-issued-devices">equity gap</a>: students with their own phones or computers can keep using AI at home, while classmates who rely on school devices can\'t learn how to use it well. That\'s why Pause includes a family night, so parents and caregivers learn the same habits their kids do.'),
+    ("What should students learn about AI while it's blocked?",
+     'This is still an open question for many districts. During its pause, Los Angeles Unified <a href="https://govtech.com/education/k-12/lausd-temporarily-bans-generative-ai-on-school-issued-devices">had not said what AI lessons students would get</a>, only that teachers were being trained. Pause gives students something to do in that gap: art, writing and conversation that build the judgment they\'ll need when AI is back in their hands.'),
+    ("Why does a mental health nonprofit care about AI?",
+     'Many teens now turn to AI chatbots for advice and comfort, not only homework, often late at night and alone. Pause helps students notice how they feel before they reach for AI, and know when to turn to a real person instead. The browser companion shows the 988 Suicide &amp; Crisis Lifeline when a message mentions self-harm.'),
+]
+PAUSE_FAQ_HTML = ('<section class="band" id="faq" style="background:var(--soft)"><div class="wrap faq">'
+    '<div class="faq-head"><h2>Questions we hear from schools and families</h2>'
+    '<p class="sub" style="margin-top:14px">Based on the concerns raised at Los Angeles Unified\'s Generative AI Committee meetings this fall. Each answer links to news coverage of those meetings so readers can check the source.</p></div>'
+    '<dl class="faq-list">' + ''.join(f'<div><dt>{q.replace("&", "&amp;")}</dt><dd>{a}</dd></div>' for q, a in PAUSE_FAQ) + '</dl></div></section>\n')
+
 # ---------- PAUSE ----------
 pz = fix(sec('pause')).replace('<h2>Pause</h2>', '<h2>Why Pause</h2>')
 pz = pz.replace('<p><b>Privacy, built in.</b> The optional Pause companion never stores or sends what students write, and every prompt is a suggestion, never a block. Students don\'t need to use AI at all to take part.</p>', '')
@@ -293,7 +321,7 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
       <div class="row"><a class="btn" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="https://www.youarentaloneproject.com/s/Pause-one-pager-Letter.pdf">One-pager (PDF)</a></div></div>
   </div>
 </section>
-''' + nextup([('creative-relief.html', 'Creative Relief', 'Gatherings for adults in the Bay'), ('toolkit.html', 'Toolkit', 'Exercises like the ones Pause uses'), ('about.html', 'About us', 'Who runs the project')]))
+''' + PAUSE_FAQ_HTML + nextup([('creative-relief.html', 'Creative Relief', 'Gatherings for adults in the Bay'), ('toolkit.html', 'Toolkit', 'Exercises like the ones Pause uses'), ('about.html', 'About us', 'Who runs the project')]))
 
 # ---------- INCUBATOR ----------
 inc = fix(sec('incubator')).replace('<section class="band" id="incubator">', '<section class="band" style="padding-top:0">')
