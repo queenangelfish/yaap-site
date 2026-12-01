@@ -184,7 +184,7 @@ def rewrite(html, fname):
 DESCS = {
     'index.html': "The You Aren't Alone Project creates space to talk about the mental health struggles most of us keep quiet, through art, creative expression and storytelling. In the San Francisco Bay Area and Baton Rouge.",
     'creative-relief.html': "Creative Relief gatherings: creative expression exercises and conversation as a tool for mental health, self-care and support. No art experience needed.",
-    'pause.html': "Pause is an in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning. Now seeking Bay Area classrooms for a spring 2027 pilot.",
+    'pause.html': "Pause is an in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning, in schools and community groups. Now seeking Bay Area classrooms for a spring 2027 pilot.",
     'growing-community-care.html': "Growing Community Care is a proposed incubator helping community-centered mental health ideas grow into lasting programs.",
     'live-art-event.html': "In Good Company Art Gala, December 5, 2026 at The Pearl at Julia Street in Baton Rouge: an evening of art, community and collective care.",
     'toolkit.html': "Free creative exercises for mental health and wellness: feelings wheel, grounding, managing anxious thoughts, safety planning and more.",
@@ -318,30 +318,32 @@ FIT = [
     ('Families in the conversation', 'p. 32',
      'Parents have largely been left out of school AI decisions, and much of the shortcut use happens outside school walls.',
      'Every Pause pilot includes a family night, so parents and caregivers learn the same habits their kids do.'),
-    ('Built with teachers and students', 'pp. 29–31, 51',
+    ('Built with students and educators', 'pp. 29–31, 51',
      'AI makes teachers and relationships more important, and co-creation with teachers and students "should be the norm."',
-     'Teachers lead Pause, students help design it, and students don\'t need to use AI themselves to take part.'),
+     'Our facilitators lead Pause alongside teachers and community partners, students help design it, and students don\'t need to use AI themselves to take part.'),
     ('The protection test', 'p. 52',
      'Is the use developmentally appropriate? Is student data protected? Do adults keep consequential decisions? Avoid uses that "encourage emotional dependency."',
      'The extension never stores or sends what students write, and Pause helps students notice when AI is standing in for the people in their lives.'),
     ('Funding teacher time, not just tools', 'pp. 51–52',
      'Money for tools without teacher time and training doesn\'t work.',
-     'Every pilot includes teacher training.'),
+     'Optional teacher training lets schools keep Pause going after our facilitators finish.'),
 ]
 fit_rows = ''.join(f'<div class="fit-row"><div><h3>{t}</h3><span class="pg">Report, {pg}</span></div><p class="says">{says}</p><p>{how}</p></div>' for t, pg, says, how in FIT)
 page('pause.html', "Pause | You Aren't Alone Project", phero(
-    'Pause: AI discernment for youth', 'An in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning.', ('index.html#programs', 'Programs'),
+    'Pause: AI discernment for youth', 'An in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning, in schools and community groups.', ('index.html#programs', 'Programs'),
     '<div class="row" style="margin-top:20px"><a class="btn y" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="#fit">How Pause fits</a></div>') + f'''
 <section class="band" style="padding-top:0">
   <div class="wrap split">
     <div>
       <h2>Why Pause</h2>
       <p class="sub" style="margin:14px 0 22px">AI discernment starts with knowing yourself: what you think, what you feel, what you need, and who you can turn to.</p>
-      <p>Nearly two in three U.S. teens now use AI chatbots, and many turn to them for advice and comfort as well as homework (<a href="https://www.cbsnews.com/news/ai-teens-parents-pew-survey">Pew Research Center</a>). AI can be helpful, but it tends to agree with us, it can sound sure when it's wrong, and it can't replace the people who know and care about us.</p>
-      <p>California's AI guidance for schools says teachers will keep playing an essential role in building students' creativity, critical thinking, authentic voice and healthy human connection as AI grows (<a href="https://www.cde.ca.gov/ci/pl/aiincalifornia.asp">California Department of Education</a>). Pause gives teachers a hands-on way to do that.</p>
+      <p>There's a lot of fear and anxiety around AI right now, for young people and the adults around them. Pause makes it safe and comfortable to talk about. Students explore what AI is, what it's good for and where it falls short.</p>
+      <p>Students' voices are often missing from the conversation about AI. Whether they use it a lot, a little or not at all, Pause asks how they want AI to fit into their lives, and puts them in the driver's seat.</p>
+      <p>Even students who rarely use AI are growing up with it built into the tools they use every day and the work they'll do in the future. To help shape and steward their own futures, they need to think critically about it.</p>
+      <p>AI is also just the newest of these tools. Many young people still turn to social media when they want to feel better or less alone. Pause builds discernment around all the digital tools we reach for instead of each other, and keeps the focus on human connection.</p>
     </div>
     <div class="parts">
-      <div class="panel"><h3>The in-person program</h3><p style="margin:8px 0 0">Students make things together, like drawings, short scenes, writing and videos. Creating slows them down long enough to see their own thinking and talk it through with each other. Teachers lead it, and students don't need to use AI themselves to take part.</p></div>
+      <div class="panel"><h3>The in-person program</h3><p style="margin:8px 0 0">Students make things together, like drawings, short scenes, writing and videos. Creating slows them down long enough to see their own thinking and talk it through with each other. Our program facilitators lead it in classrooms and community settings, and students don't need to use AI themselves to take part.</p></div>
       <div class="panel"><h3>The Pause browser extension</h3><p style="margin:8px 0 0">A short check-in that works beside the AI tools a school already approves and points students back to their own thinking and their people. Before a big question it might ask, "What do you think first?" After a confident answer, "Before you trust this, where could you check it?" Every prompt is a suggestion, never a block, and students can always tap "I'm good."</p></div>
       <div class="panel"><h3>Privacy, built in</h3><p style="margin:8px 0 0">The extension never stores or sends what students write. It counts only whether it's used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies, and we say so plainly.</p></div>
     </div>
@@ -356,10 +358,10 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
 </section>
 <section class="band">
   <div class="wrap split">
-    <div><h2>Built with schools, not for them</h2>
-      <p class="sub" style="margin-top:14px">We're still building the curriculum, and we want to shape the format with the schools and partners who use it.</p></div>
+    <div><h2>Built with schools and communities, not for them</h2>
+      <p class="sub" style="margin-top:14px">We're still building the curriculum, and we want to shape the format with the schools, community groups and partners who use it.</p></div>
     <div>
-      <p>Pause isn't meant to be one more standalone program. It's designed to fit into work schools already do:</p>
+      <p>Pause can run with community groups as well as schools. In schools, it isn't meant to be one more standalone program. It's designed to fit into work schools already do:</p>
       <ul class="ticks" style="margin-bottom:20px">
         <li>Advisory, health or history-social science class</li>
         <li>Social-emotional learning and community schools work</li>
@@ -384,9 +386,10 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
   <div class="wrap split">
     <div>
       <h2>For schools: spring 2027 design-partner pilot</h2>
-      <p style="margin-top:16px">We're looking for one or two Bay Area classrooms. A pilot runs for one semester and includes in-person class sessions, teacher training, the browser extension and a family night. We'll work out the number and format of sessions with you. Pilots are $2,500 per class.</p>
+      <p style="margin-top:16px">We're looking for one or two Bay Area classrooms. Our program facilitators lead the in-person sessions. A pilot runs for one semester and includes those sessions, the browser extension and a family night, with optional teacher training so your school can keep Pause going after we finish. We'll work out the number and format of sessions with you. Pilots are $2,500 per class.</p>
       <p>We'll help you find the funds, from teacher grants and existing SEL budgets to California's $1 billion a year in ongoing community schools funding and the one-time $5 billion Student Support and Professional Development Discretionary Block Grant (<a href="{REPORT}">Brookings</a>, p. 45).</p>
-      <p>We ask for a curious teacher, honest feedback, short anonymous surveys at the start and end, and a few students who want to help design it.</p>
+      <p>We ask for a curious teacher or staff partner, honest feedback, short anonymous surveys at the start and end, and a few students who want to help design it.</p>
+      <p>Run a youth or community program? Pause can work there too. Get in touch and we'll talk through what fits your group.</p>
       <div class="row"><a class="btn" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="files/Pause-one-pager-Letter.pdf">One-pager (PDF)</a></div>
       <p class="note" style="margin-top:16px">Questions? Reach Chelsea Borruano, founder and executive director, at chelsea@youarentaloneproject.com.</p>
     </div>
