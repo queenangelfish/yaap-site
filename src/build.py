@@ -112,6 +112,17 @@ nav>a[aria-current],.drop summary[data-on]{text-decoration:underline;text-decora
 .fit-row p{margin:0}
 .fit-row .says{color:var(--mute)}
 @media(max-width:900px){.fit-row{grid-template-columns:minmax(0,1fr);gap:8px}}
+.how{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:h}
+.how li{counter-increment:h;background:var(--bg);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.how li::before{content:counter(h);width:36px;height:36px;border-radius:50%;background:var(--y);color:#040203;font-weight:900;display:grid;place-items:center}
+.how b{font-size:20px;line-height:1.25}
+.how span{flex:1}
+.how em{font-style:normal;font-size:14px;color:var(--mute)}
+.quote{margin:40px 0 0;padding-left:24px;border-left:6px solid var(--y);max-width:860px}
+.quote blockquote{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.45;font-weight:500}
+.quote figcaption{margin-top:12px;color:var(--mute);font-size:15px}
+@media(max-width:1000px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}}
 .contact-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
 @media(max-width:900px){.gallery,.tiers,.next,.contact-box,.podgrid{grid-template-columns:minmax(0,1fr)}.podcover{position:static;max-width:280px}}
 @media(min-width:601px) and (max-width:900px){.gallery,.next{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -347,6 +358,25 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
       <div class="panel"><h3>The Pause browser extension</h3><p style="margin:8px 0 0">A short check-in that works beside the AI tools a school already approves and points students back to their own thinking and their people. Before a big question it might ask, "What do you think first?" After a confident answer, "Before you trust this, where could you check it?" Every prompt is a suggestion, never a block, and students can always tap "I'm good."</p></div>
       <div class="panel"><h3>Privacy, built in</h3><p style="margin:8px 0 0">The extension never stores or sends what students write. It counts only whether it's used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies, and we say so plainly.</p></div>
     </div>
+  </div>
+</section>
+<section class="band" id="how" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="split">
+      <h2>How Pause works: start with what it means to be human</h2>
+      <div><p class="sub">Pause is grounded in social-emotional learning. Before students decide what role AI should play in their lives, they explore what they value and what makes us human.</p>
+      <p>Once students understand that, they can see more clearly where AI helps, where it falls short and where it should step aside for people.</p></div>
+    </div>
+    <ol class="how">
+      <li><b>Know yourself</b><span>Students notice their own thoughts, feelings and needs, and practice slowing down before they reach for a screen.</span><em>Self-awareness, self-management</em></li>
+      <li><b>Name what matters</b><span>Through art, writing and conversation, students explore what they value and what makes us human, like relationships, creativity and caring for each other.</span><em>Social awareness</em></li>
+      <li><b>Look at AI through those values</b><span>Students explore how AI works, where it supports what they care about, where it gets in the way, and how other digital tools like social media fit in.</span><em>Critical thinking</em></li>
+      <li><b>Decide and connect</b><span>Students decide for themselves how they want to use AI, and practice turning to each other and the people in their lives.</span><em>Responsible decision-making, relationship skills</em></li>
+    </ol>
+    <figure class="quote">
+      <blockquote>"Students, parents and staff were interested in exploring more ideas and developing guidance for AI use. We recognized that before we develop this, there was work that needed to be done in developing our key beliefs around AI."</blockquote>
+      <figcaption>Grace Choi, curriculum and instruction coordinator, Los Altos School District. Students helped write the district's AI philosophy, which says AI "is not a substitute for human thought, judgment or creativity." (<a href="https://www.losaltosonline.com/schools/students-are-the-brains-behind-lasd-s-ai-philosophy/article_506d356f-3170-4ad1-ba9f-e27af90e7f43.html">Los Altos Town Crier</a>, Nov. 25, 2025)</figcaption>
+    </figure>
   </div>
 </section>
 <section class="band yband">
