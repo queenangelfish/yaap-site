@@ -391,9 +391,8 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
       <p class="note" style="margin-top:16px">Questions? Reach Chelsea Borruano, founder and executive director, at chelsea@youarentaloneproject.com.</p>
     </div>
     <div class="panel">
-      <h3>How we'll show impact</h3>
+      <h3>Evidence and impact</h3>
       <p style="margin-top:8px">The report's test for any AI tool is "whether capability remains when the tool is set aside" (p. 43). Usage alone isn't impact.</p>
-      <p>At the end of the pilot, students will check an AI answer on their own, with no extension running. Teachers score it at the class level, so no individual student data leaves the classroom, and students' work counts as evidence too.</p>
       <p style="margin:0">Is there credible evidence yet that Pause works? Not yet. That's what the pilot is for, and we'll share what we learn.</p>
     </div>
   </div>
