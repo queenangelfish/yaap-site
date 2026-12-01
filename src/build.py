@@ -105,6 +105,7 @@ nav>a[aria-current],.drop summary[data-on]{text-decoration:underline;text-decora
 .faq-list dd{margin:0}
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
 .parts{display:grid;gap:16px}
+.lead-photo{object-position:50% 46%}
 .fit{display:grid;gap:0}
 .fit-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-top:1px solid var(--line)}
 .fit-row h3{font-size:20px;line-height:1.25}
@@ -343,6 +344,7 @@ fit_rows = ''.join(f'<div class="fit-row"><div><h3>{t}</h3><span class="pg">Repo
 page('pause.html', "Pause | You Aren't Alone Project", phero(
     'Pause: AI discernment for youth', 'An in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning, in schools and community groups.', ('index.html#programs', 'Programs'),
     '<div class="row" style="margin-top:20px"><a class="btn y" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="#fit">How Pause fits</a></div>') + f'''
+<section class="band" style="padding-top:0"><div class="wrap"><img class="wide lead-photo" src="pause.jpg" alt="Chelsea Borruano leading a workshop in front of a classroom, presenting a slide on the mental health continuum"></div></section>
 <section class="band" style="padding-top:0">
   <div class="wrap split">
     <div>
