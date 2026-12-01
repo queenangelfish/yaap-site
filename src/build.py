@@ -124,6 +124,7 @@ nav>a[aria-current],.drop summary[data-on]{text-decoration:underline;text-decora
 .quote figcaption{margin-top:12px;color:var(--mute);font-size:15px}
 @media(max-width:1000px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.how{grid-template-columns:minmax(0,1fr)}}
+section[style*="background"]+.nextup,.yband+.nextup,.dark+.nextup{padding-top:clamp(48px,7vw,104px)!important}
 .contact-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
 @media(max-width:900px){.gallery,.tiers,.next,.contact-box,.podgrid{grid-template-columns:minmax(0,1fr)}.podcover{position:static;max-width:280px}}
 @media(min-width:601px) and (max-width:900px){.gallery,.next{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -244,7 +245,7 @@ def phero(title, sub, crumb=None, right=''):
 
 def nextup(items):
     cards = ''.join(f'<a href="{f}"><b>{t}</b><span>{d}</span></a>' for f, t, d in items)
-    return f'<section class="band" style="padding-top:0"><div class="wrap"><h3>Keep exploring</h3><div class="next">{cards}</div></div></section>'
+    return f'<section class="band nextup" style="padding-top:0"><div class="wrap"><h3>Keep exploring</h3><div class="next">{cards}</div></div></section>'
 
 # ---------- HOME ----------
 home_programs = fix(sec('programs')).replace('href="https://luma.com/youarentalone">Upcoming gatherings', 'href="creative-relief.html">About Creative Relief')
