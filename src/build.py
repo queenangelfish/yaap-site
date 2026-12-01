@@ -104,6 +104,14 @@ nav>a[aria-current],.drop summary[data-on]{text-decoration:underline;text-decora
 .faq-list dt{font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.01em;margin-bottom:8px}
 .faq-list dd{margin:0}
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
+.parts{display:grid;gap:16px}
+.fit{display:grid;gap:0}
+.fit-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-top:1px solid var(--line)}
+.fit-row h3{font-size:20px;line-height:1.25}
+.fit-row .pg{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.fit-row p{margin:0}
+.fit-row .says{color:var(--mute)}
+@media(max-width:900px){.fit-row{grid-template-columns:minmax(0,1fr);gap:8px}}
 .contact-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
 @media(max-width:900px){.gallery,.tiers,.next,.contact-box,.podgrid{grid-template-columns:minmax(0,1fr)}.podcover{position:static;max-width:280px}}
 @media(min-width:601px) and (max-width:900px){.gallery,.next{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -176,7 +184,7 @@ def rewrite(html, fname):
 DESCS = {
     'index.html': "The You Aren't Alone Project creates space to talk about the mental health struggles most of us keep quiet, through art, creative expression and storytelling. In the San Francisco Bay Area and Baton Rouge.",
     'creative-relief.html': "Creative Relief gatherings: creative expression exercises and conversation as a tool for mental health, self-care and support. No art experience needed.",
-    'pause.html': "Pause helps young people build AI discernment through creative expression and social-emotional learning. Now seeking Bay Area classrooms for a spring 2027 pilot.",
+    'pause.html': "Pause is an in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning. Now seeking Bay Area classrooms for a spring 2027 pilot.",
     'growing-community-care.html': "Growing Community Care is a proposed incubator helping community-centered mental health ideas grow into lasting programs.",
     'live-art-event.html': "In Good Company Art Gala, December 5, 2026 at The Pearl at Julia Street in Baton Rouge: an evening of art, community and collective care.",
     'toolkit.html': "Free creative exercises for mental health and wellness: feelings wheel, grounding, managing anxious thoughts, safety planning and more.",
@@ -282,13 +290,13 @@ PAUSE_FAQ = [
     ("Will AI stop students from learning to think for themselves?",
      'Parents and teachers in Los Angeles have <a href="https://nbclosangeles.com/news/local/lausd-disables-google-ai-overviews-reviews-google-search/3972510">raised this worry</a>: that AI answers could weaken research skills, make cheating easier and spread wrong information. We share it. Every Pause session starts with the student\'s own ideas, feelings and questions. Students practice slowing down, checking what AI tells them, and noticing when they\'d rather work it out themselves.'),
     ("Can AI companies be trusted with students' data?",
-     'Families have asked <a href="https://www.edsurge.com/news/google-says-schools-cant-have-search-without-ai-some-are-finding-a-way">who designs these tools and who owns the data</a>. The Pause browser companion is free and isn\'t tied to any AI company. It runs in the student\'s browser and never stores or sends what students write. It counts only whether the tool is used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies.'),
+     'Families have asked <a href="https://www.edsurge.com/news/google-says-schools-cant-have-search-without-ai-some-are-finding-a-way">who designs these tools and who owns the data</a>. The Pause browser extension is free and isn\'t tied to any AI company. It runs in the student\'s browser and never stores or sends what students write. It counts only whether the tool is used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies.'),
     ("What about students who use AI at home?",
      'A school ban only covers school devices. Researchers have pointed out an <a href="https://govtech.com/education/k-12/lausd-temporarily-bans-generative-ai-on-school-issued-devices">equity gap</a>: students with their own phones or computers can keep using AI at home, while classmates who rely on school devices can\'t learn how to use it well. That\'s why Pause includes a family night, so parents and caregivers learn the same habits their kids do.'),
     ("What should students learn about AI while it's blocked?",
      'This is still an open question for many districts. During its pause, Los Angeles Unified <a href="https://govtech.com/education/k-12/lausd-temporarily-bans-generative-ai-on-school-issued-devices">had not said what AI lessons students would get</a>, only that teachers were being trained. Pause gives students something to do in that gap: art, writing and conversation that build the judgment they\'ll need when AI is back in their hands.'),
     ("Why does a mental health nonprofit care about AI?",
-     'Many teens now turn to AI chatbots for advice and comfort, not only homework, often late at night and alone. Pause helps students notice how they feel before they reach for AI, and know when to turn to a real person instead. The browser companion shows the 988 Suicide &amp; Crisis Lifeline when a message mentions self-harm.'),
+     'Many teens now turn to AI chatbots for advice and comfort, not only homework, often late at night and alone. Pause helps students notice how they feel before they reach for AI, and know when to turn to a real person instead. The browser extension shows the 988 Suicide &amp; Crisis Lifeline when a message mentions self-harm.'),
 ]
 PAUSE_FAQ_HTML = ('<section class="band" id="faq" style="background:var(--soft)"><div class="wrap faq">'
     '<div class="faq-head"><h2>Questions we hear from schools and families</h2>'
@@ -296,29 +304,98 @@ PAUSE_FAQ_HTML = ('<section class="band" id="faq" style="background:var(--soft)"
     '<dl class="faq-list">' + ''.join(f'<div><dt>{q.replace("&", "&amp;")}</dt><dd>{a}</dd></div>' for q, a in PAUSE_FAQ) + '</dl></div></section>\n')
 
 # ---------- PAUSE ----------
-pz = fix(sec('pause')).replace('<h2>Pause</h2>', '<h2>Why Pause</h2>')
-pz = pz.replace('<p><b>Privacy, built in.</b> The optional Pause companion never stores or sends what students write, and every prompt is a suggestion, never a block. Students don\'t need to use AI at all to take part.</p>', '')
-pz = pz.replace('''      <p><b>For families.</b> We don't offer monitoring or chat transcripts. Young people build better judgment when they're trusted to practice it, with caring adults close by.</p>\n''', '')
-pz = pz.replace('<p style="margin-top:22px">', '<p style="margin-top:22px" hidden>')
-pz = pz.replace("<p>In Pause, students make things", "<p>California's AI guidance for schools says teachers will keep playing an essential role in building students' creativity, critical thinking, authentic voice and healthy human connection as AI grows (<a href=\"https://www.cde.ca.gov/ci/pl/aiincalifornia.asp\">California Department of Education</a>). Pause gives teachers a hands-on way to do that.</p>\n      <p>In Pause, students make things")
-pz = pz.replace('<section class="band" id="pause" style="background:var(--soft)">', '<section class="band" style="padding-top:0">')
-pz = pz.replace('<div class="panel" style="background:var(--bg);margin-top:24px">', '<div class="panel" style="margin-top:24px">')
+REPORT = 'https://www.brookings.edu/articles/redesigning-californias-education-systems-for-an-ai-world-4-moves-to-prepare-young-people-for-an-uncertain-future/'
+FIT = [
+    ('Resilient learners', 'p. 35',
+     'A resilient learner "can use AI when it adds value, question it when it is wrong, work independently when deep thinking is required."',
+     'That is the habit Pause builds: stop, think for yourself first, then decide whether AI helps.'),
+    ('AI literacy beyond prompting', 'p. 54',
+     'AI literacy should cover AI\'s limits, evaluating outputs and sources, its effects on thinking and relationships, and "deciding when AI adds value and when it weakens learning."',
+     'Pause focuses on exactly these: checking what AI says, noticing how it makes you feel, and knowing when to work it out yourself.'),
+    ('Narrow use, not wide use', 'pp. 32–35',
+     'Narrow AI use, for a clear purpose with adults guiding it, enriches learning. Wide, open-ended use, including "AI friends or companions," diminishes it.',
+     'Pause teaches students to pause and choose a purpose before they use AI, which is a narrow-use habit.'),
+    ('Families in the conversation', 'p. 32',
+     'Parents have largely been left out of school AI decisions, and much of the shortcut use happens outside school walls.',
+     'Every Pause pilot includes a family night, so parents and caregivers learn the same habits their kids do.'),
+    ('Built with teachers and students', 'pp. 29–31, 51',
+     'AI makes teachers and relationships more important, and co-creation with teachers and students "should be the norm."',
+     'Teachers lead Pause, students help design it, and students don\'t need to use AI themselves to take part.'),
+    ('The protection test', 'p. 52',
+     'Is the use developmentally appropriate? Is student data protected? Do adults keep consequential decisions? Avoid uses that "encourage emotional dependency."',
+     'The extension never stores or sends what students write, and Pause helps students notice when AI is standing in for the people in their lives.'),
+    ('Funding teacher time, not just tools', 'pp. 51–52',
+     'Money for tools without teacher time and training doesn\'t work.',
+     'Every pilot includes teacher training.'),
+]
+fit_rows = ''.join(f'<div class="fit-row"><div><h3>{t}</h3><span class="pg">Report, {pg}</span></div><p class="says">{says}</p><p>{how}</p></div>' for t, pg, says, how in FIT)
 page('pause.html', "Pause | You Aren't Alone Project", phero(
-    'Pause: AI discernment for youth', 'Helping young people build AI discernment through creative expression and social-emotional learning.', ('index.html#programs', 'Programs'),
-    '<div class="row" style="margin-top:20px"><a class="btn y" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a></div>') + '\n' + pz + '''
-<section class="band" style="background:var(--soft)">
-  <div class="wrap three" style="margin-top:0">
-    <div><h3>A look inside session 3</h3><p style="margin-top:8px">Students ask an AI chatbot for facts and sources about something they care about. In small groups, they try to find each source. When one turns out to be made up, they act out a short scene of the AI sounding sure, then make a "check the receipts" card for their desk.</p></div>
-    <div><h3>The Pause companion</h3><p style="margin-top:8px">An optional browser companion sits beside the AI tools your school already approves. Before a big question it might ask, "What do you think first?" After a confident answer, "Before you trust this, where could you check it?" Every prompt is a suggestion, never a block, and students can always tap "I'm good."</p></div>
-    <div><h3>Privacy, built in</h3><p style="margin-top:8px">Pause never stores or sends what students write. It counts only whether the tool is used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies, and we say so plainly. Students don't need to use AI at all to take part.</p></div>
+    'Pause: AI discernment for youth', 'An in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning.', ('index.html#programs', 'Programs'),
+    '<div class="row" style="margin-top:20px"><a class="btn y" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="#fit">How Pause fits</a></div>') + f'''
+<section class="band" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <h2>Why Pause</h2>
+      <p class="sub" style="margin:14px 0 22px">AI discernment starts with knowing yourself: what you think, what you feel, what you need, and who you can turn to.</p>
+      <p>Nearly two in three U.S. teens now use AI chatbots, and many turn to them for advice and comfort as well as homework (<a href="https://www.cbsnews.com/news/ai-teens-parents-pew-survey">Pew Research Center</a>). AI can be helpful, but it tends to agree with us, it can sound sure when it's wrong, and it can't replace the people who know and care about us.</p>
+      <p>California's AI guidance for schools says teachers will keep playing an essential role in building students' creativity, critical thinking, authentic voice and healthy human connection as AI grows (<a href="https://www.cde.ca.gov/ci/pl/aiincalifornia.asp">California Department of Education</a>). Pause gives teachers a hands-on way to do that.</p>
+    </div>
+    <div class="parts">
+      <div class="panel"><h3>The in-person program</h3><p style="margin:8px 0 0">Students make things together, like drawings, short scenes, writing and videos. Creating slows them down long enough to see their own thinking and talk it through with each other. Teachers lead it, and students don't need to use AI themselves to take part.</p></div>
+      <div class="panel"><h3>The Pause browser extension</h3><p style="margin:8px 0 0">A short check-in that works beside the AI tools a school already approves and points students back to their own thinking and their people. Before a big question it might ask, "What do you think first?" After a confident answer, "Before you trust this, where could you check it?" Every prompt is a suggestion, never a block, and students can always tap "I'm good."</p></div>
+      <div class="panel"><h3>Privacy, built in</h3><p style="margin:8px 0 0">The extension never stores or sends what students write. It counts only whether it's used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies, and we say so plainly.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band yband">
+  <div class="wrap split" style="align-items:center">
+    <h2>Families are part of Pause.</h2>
+    <div><p>Much of students' AI use happens at home. Every Pause pilot includes a family night where students share what they made and families get conversation starters for talking about AI at home.</p>
+    <p style="margin:0">We don't offer monitoring or chat transcripts. We believe young people build better judgment when they're trusted to practice it, with caring adults close by.</p></div>
   </div>
 </section>
 <section class="band">
   <div class="wrap split">
-    <div><h2>For families</h2><p style="margin-top:16px">Pause includes a family night where students share what they made and families get conversation starters for talking about AI at home. We don't offer monitoring or chat transcripts. We believe young people build better judgment when they're trusted to practice it, with caring adults close by.</p></div>
-    <div class="panel"><h3>For schools</h3><p style="margin-top:8px">We ask for a curious teacher, honest feedback, short anonymous surveys at the start and end, and a few students who want to help design it.</p>
-      <p>Questions? Reach Chelsea Borruano, founder and executive director, at chelsea@youarentaloneproject.com.</p>
-      <div class="row"><a class="btn" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="https://www.youarentaloneproject.com/s/Pause-one-pager-Letter.pdf">One-pager (PDF)</a></div></div>
+    <div><h2>Built with schools, not for them</h2>
+      <p class="sub" style="margin-top:14px">We're still building the curriculum, and we want to shape the format with the schools and partners who use it.</p></div>
+    <div>
+      <p>Pause isn't meant to be one more standalone program. It's designed to fit into work schools already do:</p>
+      <ul class="ticks" style="margin-bottom:20px">
+        <li>Advisory, health or history-social science class</li>
+        <li>Social-emotional learning and community schools work</li>
+        <li>AI literacy, which <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2876">AB 2876</a> asks the state to add to math, science and history-social science frameworks</li>
+        <li>California's Portrait of a Learner, especially critical thinker and problem solver, empowered learner, effective communicator and productive collaborator</li>
+      </ul>
+      <p>Pause also builds what the state's AI conversation often leaves out: judgment, self-regulation, relationships and agency.</p>
+    </div>
+  </div>
+</section>
+<section class="band" id="fit" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:36px">
+      <h2>How Pause fits California's plans for AI in schools</h2>
+      <div><p class="sub">In November 2026, the Brookings Institution's Center for Universal Education published <a href="{REPORT}"><i>Redesigning California's Education Systems for an AI World</i></a>, a roadmap for state and district leaders.</p>
+      <p>Here is what the report recommends, and where Pause stands.</p></div>
+    </div>
+    <div class="fit">{fit_rows}</div>
+  </div>
+</section>
+<section class="band" id="schools">
+  <div class="wrap split">
+    <div>
+      <h2>For schools: spring 2027 design-partner pilot</h2>
+      <p style="margin-top:16px">We're looking for one or two Bay Area classrooms. A pilot runs for one semester and includes in-person class sessions, teacher training, the browser extension and a family night. We'll work out the number and format of sessions with you. Pilots are $2,500 per class.</p>
+      <p>We'll help you find the funds, from teacher grants and existing SEL budgets to California's $1 billion a year in ongoing community schools funding and the one-time $5 billion Student Support and Professional Development Discretionary Block Grant (<a href="{REPORT}">Brookings</a>, p. 45).</p>
+      <p>We ask for a curious teacher, honest feedback, short anonymous surveys at the start and end, and a few students who want to help design it.</p>
+      <div class="row"><a class="btn" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="files/Pause-one-pager-Letter.pdf">One-pager (PDF)</a></div>
+      <p class="note" style="margin-top:16px">Questions? Reach Chelsea Borruano, founder and executive director, at chelsea@youarentaloneproject.com.</p>
+    </div>
+    <div class="panel">
+      <h3>How we'll show impact</h3>
+      <p style="margin-top:8px">The report's test for any AI tool is "whether capability remains when the tool is set aside" (p. 43). Usage alone isn't impact.</p>
+      <p>At the end of the pilot, students will check an AI answer on their own, with no extension running. Teachers score it at the class level, so no individual student data leaves the classroom, and students' work counts as evidence too.</p>
+      <p style="margin:0">Is there credible evidence yet that Pause works? Not yet. That's what the pilot is for, and we'll share what we learn.</p>
+    </div>
   </div>
 </section>
 ''' + PAUSE_FAQ_HTML + nextup([('creative-relief.html', 'Creative Relief', 'Gatherings for adults in the Bay'), ('toolkit.html', 'Toolkit', 'Exercises like the ones Pause uses'), ('about.html', 'About us', 'Who runs the project')]))
