@@ -613,7 +613,7 @@ sp = sp.replace('<h2>Help us grow in the Bay.</h2>', '<h2>Ways to help</h2>')
 sp = sp.replace('href="support.html#give">Donate</a>', 'href="https://givebutter.com/youarentaloneproject">Donate</a>')
 sp = sp.replace('href="support.html#contact">Get in touch', 'href="#contact">Get in touch')
 page('support.html', "Support | You Aren't Alone Project", phero(
-    'Support the project', 'Donate, shop our online store, attend events and programs, and spread the word.', None,
+    'Support the project', 'Donate, attend events and programs, and spread the word.', None,
     '<p style="margin-top:16px">You Aren\'t Alone Project is a 501(c)(3) nonprofit. <a href="https://www.youarentaloneproject.com/s/yaap_letter_of_determination.pdf">View our determination letter</a>.</p>') + '\n' + sp + '''
 <section class="band" id="contact">
   <div class="wrap split">
