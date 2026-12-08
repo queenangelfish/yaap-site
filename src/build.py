@@ -106,6 +106,17 @@ nav>a[aria-current],.drop summary[data-on]{text-decoration:underline;text-decora
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
 .parts{display:grid;gap:16px}
 .lead-photo{object-position:50% 46%}
+.pagenav{display:block;margin-left:0;font-size:15px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,65px));z-index:9;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.pagenav ul{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.pagenav ul::-webkit-scrollbar{display:none}
+.pagenav a{display:block;padding:12px 12px 9px;white-space:nowrap;font-size:15px;font-weight:500;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent}
+.pagenav li{flex:none}
+.pagenav li:first-child a{padding-left:0}
+.pagenav a:hover,.pagenav a[aria-current]{color:var(--ink);border-bottom-color:var(--y)}
+.pagenav~section[id]{scroll-margin-top:calc(var(--hh,65px) + 52px)}
+.dark .shots img{border-color:#2a2826}
+.dark .shots figcaption{color:#b4b2ab}
+.dark .shots figcaption b{color:#f3f1ea}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin:0}
 .shots figure{margin:0}
 .shots img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
@@ -352,8 +363,10 @@ fit_rows = ''.join(f'<div class="fit-row"><div><h3>{t}</h3><span class="pg">Repo
 page('pause.html', "Pause | You Aren't Alone Project", phero(
     'Pause: AI discernment for youth', 'An in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning, in schools and community groups.', ('index.html#programs', 'Programs'),
     '<div class="row" style="margin-top:20px"><a class="btn y" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="#fit">How Pause fits</a></div>') + f'''
+<nav class="pagenav" aria-label="On this page"><ul><li><a href="#why">Why Pause</a></li><li><a href="#extension">The extension</a></li><li><a href="#how">How it works</a></li><li><a href="#families">Families</a></li><li><a href="#partners">Where it fits</a></li><li><a href="#fit">California's plans</a></li><li><a href="#schools">Spring pilot</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+<script>addEventListener("DOMContentLoaded",()=>{{const h=document.querySelector("header"),r=document.documentElement,set=()=>r.style.setProperty("--hh",h.offsetHeight+"px");set();addEventListener("resize",set);const links=[...document.querySelectorAll(".pagenav a")],ul=document.querySelector(".pagenav ul");const io=new IntersectionObserver(es=>{{for(const e of es){{if(!e.isIntersecting)continue;const a=links.find(l=>l.hash==="#"+e.target.id);if(!a)continue;links.forEach(l=>l.removeAttribute("aria-current"));a.setAttribute("aria-current","location");ul.scrollTo({{left:a.offsetLeft-(ul.clientWidth-a.offsetWidth)/2}})}}}},{{rootMargin:"-35% 0px -60% 0px"}});links.forEach(l=>{{const s=document.querySelector(l.hash);if(s)io.observe(s)}})}})</script>
 <section class="band" style="padding-top:0"><div class="wrap"><img class="wide lead-photo" src="pause.jpg" alt="Chelsea Borruano leading a workshop in front of a classroom, presenting a slide on the mental health continuum"></div></section>
-<section class="band" style="padding-top:0">
+<section class="band" id="why" style="padding-top:0">
   <div class="wrap split">
     <div>
       <h2>Why Pause</h2>
@@ -370,7 +383,7 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
     </div>
   </div>
 </section>
-<section class="band" id="extension" style="padding-top:0">
+<section class="band dark" id="extension">
   <div class="wrap">
     <div class="split" style="margin-bottom:36px">
       <h2>See the extension</h2>
@@ -383,7 +396,7 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
       <figure><img src="pause-ext-their-side.jpg" width="815" height="865" loading="lazy" alt="A Pause card labeled Their side. It reads: The AI only heard your side, and AI tends to agree with whoever is talking to it. Want help seeing how this might look to them? Then try the answer on someone who knows you both. Buttons: Help me see their side, How could I repair this?, and Not now."><figcaption><b>Their side</b>After a student vents about a friend, Pause asks how it might look to the friend, then points them back to the people who know them both.</figcaption></figure>
     </div>
     <div class="shots shots-2">
-      <figure><img src="pause-ext-popup.jpg" width="640" height="1480" loading="lazy" alt="The Pause toolbar popup. A sticker book shows 4 of 8 stickers earned: My take, Receipts, Both sides and Checked in. Below it, Your last 7 days lists how many times each card came up and how often the student used it, with a Share my numbers link."><figcaption><b>Sticker book and numbers</b>Students earn stickers for the habits they practice. Their counts stay on their own device, and they choose whether to share them.</figcaption></figure>
+      <figure><img src="pause-ext-popup.jpg" width="640" height="885" loading="lazy" alt="The Pause toolbar popup. A sticker book shows 4 of 8 stickers earned: My take, Receipts, Both sides and Checked in."><figcaption><b>Sticker book</b>Students earn stickers for the habits they practice. Their counts stay on their own device, and they choose whether to share them.</figcaption></figure>
       <figure><img src="pause-ext-experiments.jpg" width="1800" height="1012" loading="lazy" alt="The Pause Quick experiments page, titled Test your AI. Takes about a minute each. It shows a grid of short activities, like The hype test, Reframe it and Receipts check, students can try with any AI tool, each with buttons to try it in ChatGPT, Claude or Gemini."><figcaption><b>Quick experiments</b>Short activities students can try with any AI tool, on their own or in class, to see how it responds to the way they ask.</figcaption></figure>
     </div>
   </div>
@@ -407,14 +420,14 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
     </figure>
   </div>
 </section>
-<section class="band yband">
+<section class="band yband" id="families">
   <div class="wrap split" style="align-items:center">
     <h2>Families are part of Pause.</h2>
     <div><p>Much of students' AI use happens at home. Every Pause pilot includes a family night where students share what they made and families get conversation starters for talking about AI at home.</p>
     <p style="margin:0">We don't offer monitoring or chat transcripts. We believe young people build better judgment when they're trusted to practice it, with caring adults close by.</p></div>
   </div>
 </section>
-<section class="band">
+<section class="band" id="partners">
   <div class="wrap split">
     <div><h2>Built with schools and communities, not for them</h2>
       <p class="sub" style="margin-top:14px">We're still building the curriculum, and we want to shape the format with the schools, community groups and partners who use it.</p></div>
