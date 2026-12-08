@@ -106,6 +106,13 @@ nav>a[aria-current],.drop summary[data-on]{text-decoration:underline;text-decora
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
 .parts{display:grid;gap:16px}
 .lead-photo{object-position:50% 46%}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin:0}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+.shots figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--mute)}
+.shots figcaption b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.shots-2{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);margin-top:clamp(28px,4vw,48px);align-items:start}
+@media(max-width:860px){.shots,.shots-2{grid-template-columns:minmax(0,1fr)}.shots figure{max-width:440px}.shots-2 figure+figure{max-width:none}}
 .fit{display:grid;gap:0}
 .fit-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-top:1px solid var(--line)}
 .fit-row h3{font-size:20px;line-height:1.25}
@@ -358,8 +365,26 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
     </div>
     <div class="parts">
       <div class="panel"><h3>The in-person program</h3><p style="margin:8px 0 0">Students make things together, like drawings, short scenes, writing and videos. Creating slows them down long enough to see their own thinking and talk it through with each other. Our program facilitators lead it in classrooms and community settings, and students don't need to use AI themselves to take part.</p></div>
-      <div class="panel"><h3>The Pause browser extension</h3><p style="margin:8px 0 0">A short check-in that works beside the AI tools a school already approves and points students back to their own thinking and their people. Before a big question it might ask, "What do you think first?" After a confident answer, "Before you trust this, where could you check it?" Every prompt is a suggestion, never a block, and students can always tap "I'm good."</p></div>
+      <div class="panel"><h3>The Pause browser extension</h3><p style="margin:8px 0 0">A short check-in that works beside the AI tools a school already approves and points students back to their own thinking and their people. Before a big question it might ask, "What do you think first?" After a confident answer, "Before you trust this, where could you check it?" Every prompt is a suggestion, never a block, and students can skip any of them. Stickers in the extension's sticker book mark the habits they've practiced.</p></div>
       <div class="panel"><h3>Privacy, built in</h3><p style="margin:8px 0 0">The extension never stores or sends what students write. It counts only whether it's used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies, and we say so plainly.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="extension" style="padding-top:0">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:36px">
+      <h2>See the extension</h2>
+      <div><p class="sub">Short cards appear beside ChatGPT, Claude, Gemini and Google's AI answers. Each one points students back to their own thinking, and each one can be skipped.</p>
+      <p>These are the real cards, shown on a sample chat page.</p></div>
+    </div>
+    <div class="shots">
+      <figure><img src="pause-ext-brain-first.jpg" width="815" height="865" loading="lazy" alt="A Pause card labeled Brain first. It reads: Big question. What's your take before the AI weighs in? If your idea goes first, the AI can push back on it instead of just deciding for you. A student has typed: I'd miss my friends on the team, but I'm stressed about grades. Buttons: Send with my take, and Skip."><figcaption><b>Brain first</b>Before a big question, like "Should I quit soccer to focus on school?", students write their own take first.</figcaption></figure>
+      <figure><img src="pause-ext-sounds-sure.jpg" width="815" height="865" loading="lazy" alt="A Pause card labeled Sounds sure. Check the receipts? It reads: This has a specific study, number or source, but no link. AI sometimes makes up stats and studies and says them like facts. Sounding confident and being correct are two different things. Buttons: Search it myself, Ask for the source, and It's fine."><figcaption><b>Sounds sure</b>When an answer cites a study or statistic with no link, Pause highlights it and asks students to check it.</figcaption></figure>
+      <figure><img src="pause-ext-their-side.jpg" width="815" height="865" loading="lazy" alt="A Pause card labeled Their side. It reads: The AI only heard your side, and AI tends to agree with whoever is talking to it. Want help seeing how this might look to them? Then try the answer on someone who knows you both. Buttons: Help me see their side, How could I repair this?, and Not now."><figcaption><b>Their side</b>After a student vents about a friend, Pause asks how it might look to the friend, then points them back to the people who know them both.</figcaption></figure>
+    </div>
+    <div class="shots shots-2">
+      <figure><img src="pause-ext-popup.jpg" width="640" height="1480" loading="lazy" alt="The Pause toolbar popup. A sticker book shows 4 of 8 stickers earned: My take, Receipts, Both sides and Checked in. Below it, Your last 7 days lists how many times each card came up and how often the student used it, with a Share my numbers link."><figcaption><b>Sticker book and numbers</b>Students earn stickers for the habits they practice. Their counts stay on their own device, and they choose whether to share them.</figcaption></figure>
+      <figure><img src="pause-ext-experiments.jpg" width="1800" height="1012" loading="lazy" alt="The Pause Quick experiments page, titled Test your AI. Takes about a minute each. It shows a grid of short activities, like The hype test, Reframe it and Receipts check, students can try with any AI tool, each with buttons to try it in ChatGPT, Claude or Gemini."><figcaption><b>Quick experiments</b>Short activities students can try with any AI tool, on their own or in class, to see how it responds to the way they ask.</figcaption></figure>
     </div>
   </div>
 </section>
