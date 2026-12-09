@@ -215,7 +215,7 @@ def rewrite(html, fname):
 DESCS = {
     'index.html': "The You Aren't Alone Project creates space to talk about the mental health struggles most of us keep quiet, through art, creative expression and storytelling. In the San Francisco Bay Area and Baton Rouge.",
     'creative-relief.html': "Creative Relief gatherings: creative expression exercises and conversation as a tool for mental health, self-care and support. No art experience needed.",
-    'pause.html': "Pause is an in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning, in schools and community groups. Now seeking Bay Area classrooms for a spring 2027 pilot.",
+    'pause.html': "Pause is an in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning. Now seeking Bay Area classrooms for a spring 2027 pilot.",
     'growing-community-care.html': "Growing Community Care is a proposed incubator helping community-centered mental health ideas grow into lasting programs.",
     'live-art-event.html': "In Good Company Art Gala, December 5, 2026 at The Pearl at Julia Street in Baton Rouge: an evening of art, community and collective care.",
     'toolkit.html': "Free creative exercises for mental health and wellness: feelings wheel, grounding, managing anxious thoughts, safety planning and more.",
@@ -378,7 +378,7 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
     </div>
     <div class="parts">
       <div class="panel"><h3>The in-person program</h3><p style="margin:8px 0 0">Students make things together, like drawings, short scenes, writing and videos. Creating slows them down long enough to see their own thinking and talk it through with each other. Our program facilitators lead it in classrooms and community settings, and students don't need to use AI themselves to take part.</p></div>
-      <div class="panel"><h3>The Pause browser extension</h3><p style="margin:8px 0 0">A short check-in that works beside the AI tools a school already approves and points students back to their own thinking and their people. Before a big question it might ask, "What do you think first?" After a confident answer, "Before you trust this, where could you check it?"</p></div>
+      <div class="panel"><h3>The Pause browser extension</h3><p style="margin:8px 0 0">A short check-in that works beside the AI tools a school already approves and points students back to their own thinking and their people. Before a student asks about a decision in their own life, it says, "This one's your call." When an answer cites a study with no link, it asks, "Sounds sure. Check the receipts?"</p></div>
       <div class="panel"><h3>Privacy, built in</h3><p style="margin:8px 0 0">The extension never stores or sends what students write. It counts only whether it's used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies.</p></div>
     </div>
   </div>
