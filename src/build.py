@@ -106,6 +106,24 @@ nav>a[aria-current],.drop summary[data-on]{text-decoration:underline;text-decora
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
 .parts{display:grid;gap:16px}
 .lead-photo{object-position:50% 46%}
+.pagenav{display:block;margin-left:0;font-size:15px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,65px));z-index:9;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.pagenav ul{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.pagenav ul::-webkit-scrollbar{display:none}
+.pagenav a{display:block;padding:12px 12px 9px;white-space:nowrap;font-size:15px;font-weight:500;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent}
+.pagenav li{flex:none}
+.pagenav li:first-child a{padding-left:0}
+.pagenav a:hover,.pagenav a[aria-current]{color:var(--ink);border-bottom-color:var(--y)}
+.pagenav~section[id]{scroll-margin-top:calc(var(--hh,65px) + 52px)}
+.dark .shots img{border-color:#2a2826}
+.dark .shots figcaption{color:#b4b2ab}
+.dark .shots figcaption b{color:#f3f1ea}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin:0}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+.shots figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--mute)}
+.shots figcaption b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.shots-2{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);margin-top:clamp(28px,4vw,48px);align-items:start}
+@media(max-width:860px){.shots,.shots-2{grid-template-columns:minmax(0,1fr)}.shots figure{max-width:440px}.shots-2 figure+figure{max-width:none}}
 .fit{display:grid;gap:0}
 .fit-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-top:1px solid var(--line)}
 .fit-row h3{font-size:20px;line-height:1.25}
@@ -197,7 +215,7 @@ def rewrite(html, fname):
 DESCS = {
     'index.html': "The You Aren't Alone Project creates space to talk about the mental health struggles most of us keep quiet, through art, creative expression and storytelling. In the San Francisco Bay Area and Baton Rouge.",
     'creative-relief.html': "Creative Relief gatherings: creative expression exercises and conversation as a tool for mental health, self-care and support. No art experience needed.",
-    'pause.html': "Pause is an in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning, in schools and community groups. Now seeking Bay Area classrooms for a spring 2027 pilot.",
+    'pause.html': "Pause is an in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning. Now seeking Bay Area classrooms for a spring 2027 pilot.",
     'growing-community-care.html': "Growing Community Care is a proposed incubator helping community-centered mental health ideas grow into lasting programs.",
     'live-art-event.html': "In Good Company Art Gala, December 5, 2026 at The Pearl at Julia Street in Baton Rouge: an evening of art, community and collective care.",
     'toolkit.html': "Free creative exercises for mental health and wellness: feelings wheel, grounding, managing anxious thoughts, safety planning and more.",
@@ -303,7 +321,7 @@ PAUSE_FAQ = [
     ("Will AI stop students from learning to think for themselves?",
      'Parents and teachers in Los Angeles have <a href="https://nbclosangeles.com/news/local/lausd-disables-google-ai-overviews-reviews-google-search/3972510">raised this worry</a>: that AI answers could weaken research skills, make cheating easier and spread wrong information. We share it. Every Pause session starts with the student\'s own ideas, feelings and questions. Students practice slowing down, checking what AI tells them, and noticing when they\'d rather work it out themselves.'),
     ("Can AI companies be trusted with students' data?",
-     'Families have asked <a href="https://www.edsurge.com/news/google-says-schools-cant-have-search-without-ai-some-are-finding-a-way">who designs these tools and who owns the data</a>. The Pause browser extension is free and isn\'t tied to any AI company. It runs in the student\'s browser and never stores or sends what students write. It counts only whether the tool is used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies.'),
+     'Families have asked <a href="https://www.edsurge.com/news/google-says-schools-cant-have-search-without-ai-some-are-finding-a-way">who designs these tools and who owns the data</a>. The Pause browser extension isn\'t tied to any AI company. It runs in the web browser on a school or family computer, and it\'s designed so schools can install it on their Chromebooks. It never stores or sends what students write. It counts only whether the tool is used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies.'),
     ("What about students who use AI at home?",
      'A school ban only covers school devices. Researchers have pointed out an <a href="https://govtech.com/education/k-12/lausd-temporarily-bans-generative-ai-on-school-issued-devices">equity gap</a>: students with their own phones or computers can keep using AI at home, while classmates who rely on school devices can\'t learn how to use it well. That\'s why Pause includes a family night, so parents and caregivers learn the same habits their kids do.'),
     ("What should students learn about AI while it's blocked?",
@@ -343,10 +361,12 @@ FIT = [
 ]
 fit_rows = ''.join(f'<div class="fit-row"><div><h3>{t}</h3><span class="pg">Report, {pg}</span></div><p class="says">{says}</p><p>{how}</p></div>' for t, pg, says, how in FIT)
 page('pause.html', "Pause | You Aren't Alone Project", phero(
-    'Pause: AI discernment for youth', 'An in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning, in schools and community groups.', ('index.html#programs', 'Programs'),
+    'Pause: AI discernment for youth', 'An in-person program and browser extension that helps young people build AI discernment through creative expression and social-emotional learning.', ('index.html#programs', 'Programs'),
     '<div class="row" style="margin-top:20px"><a class="btn y" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="#fit">How Pause fits</a></div>') + f'''
+<nav class="pagenav" aria-label="On this page"><ul><li><a href="#why">Why Pause</a></li><li><a href="#extension">The extension</a></li><li><a href="#how">How it works</a></li><li><a href="#families">Families</a></li><li><a href="#partners">Where it fits</a></li><li><a href="#fit">California's plans</a></li><li><a href="#schools">Spring pilot</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+<script>addEventListener("DOMContentLoaded",()=>{{const h=document.querySelector("header"),r=document.documentElement,set=()=>r.style.setProperty("--hh",h.offsetHeight+"px");set();addEventListener("resize",set);const links=[...document.querySelectorAll(".pagenav a")],ul=document.querySelector(".pagenav ul");const io=new IntersectionObserver(es=>{{for(const e of es){{if(!e.isIntersecting)continue;const a=links.find(l=>l.hash==="#"+e.target.id);if(!a)continue;links.forEach(l=>l.removeAttribute("aria-current"));a.setAttribute("aria-current","location");ul.scrollTo({{left:a.offsetLeft-(ul.clientWidth-a.offsetWidth)/2}})}}}},{{rootMargin:"-35% 0px -60% 0px"}});links.forEach(l=>{{const s=document.querySelector(l.hash);if(s)io.observe(s)}})}})</script>
 <section class="band" style="padding-top:0"><div class="wrap"><img class="wide lead-photo" src="pause.jpg" alt="Chelsea Borruano leading a workshop in front of a classroom, presenting a slide on the mental health continuum"></div></section>
-<section class="band" style="padding-top:0">
+<section class="band" id="why" style="padding-top:0">
   <div class="wrap split">
     <div>
       <h2>Why Pause</h2>
@@ -358,8 +378,25 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
     </div>
     <div class="parts">
       <div class="panel"><h3>The in-person program</h3><p style="margin:8px 0 0">Students make things together, like drawings, short scenes, writing and videos. Creating slows them down long enough to see their own thinking and talk it through with each other. Our program facilitators lead it in classrooms and community settings, and students don't need to use AI themselves to take part.</p></div>
-      <div class="panel"><h3>The Pause browser extension</h3><p style="margin:8px 0 0">A short check-in that works beside the AI tools a school already approves and points students back to their own thinking and their people. Before a big question it might ask, "What do you think first?" After a confident answer, "Before you trust this, where could you check it?" Every prompt is a suggestion, never a block, and students can always tap "I'm good."</p></div>
-      <div class="panel"><h3>Privacy, built in</h3><p style="margin:8px 0 0">The extension never stores or sends what students write. It counts only whether it's used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies, and we say so plainly.</p></div>
+      <div class="panel"><h3>The Pause browser extension</h3><p style="margin:8px 0 0">A short check-in that works beside the AI tools a school already approves and points students back to their own thinking and their people. Before a student asks about a decision in their own life, it says, "This one's your call." When an answer cites a study with no link, it asks, "Sounds sure. Check the receipts?"</p></div>
+      <div class="panel"><h3>Privacy, built in</h3><p style="margin:8px 0 0">The extension never stores or sends what students write. It counts only whether it's used and which prompts students find helpful. The AI tool a student uses keeps its own data under its own policies.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band dark" id="extension">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:36px">
+      <h2>See the extension</h2>
+      <div><p class="sub">Short cards appear beside ChatGPT, Claude, Gemini and Google's AI answers.</p></div>
+    </div>
+    <div class="shots">
+      <figure><img src="pause-ext-think-first.jpg" width="815" height="945" loading="lazy" alt="A Pause card labeled Think first. It reads: This one's your call. Take a second before you listen to a computer's answer: what do you think? Hearing another take can be helpful, but we don't want it to replace our own opinion. Under My gut says, a student has typed: I'm scared they'll be mad, but they'll see my report card anyway. Buttons: Send with my take, and Skip."><figcaption><b>Think first</b>Before asking AI about a decision in their own life, such as whether to tell their parents they're failing chemistry, students write what they think first.</figcaption></figure>
+      <figure><img src="pause-ext-sounds-sure.jpg" width="815" height="945" loading="lazy" alt="A Pause card labeled Sounds sure. Check the receipts? It reads: This has a specific study, number or source, but no link. AI sometimes makes up stats and studies and says them like facts. Sounding confident and being correct are two different things. Buttons: Search it myself, Ask for the source, and It's fine."><figcaption><b>Sounds sure</b>When an answer cites a study or statistic with no link, Pause highlights it and asks students to check it.</figcaption></figure>
+      <figure><img src="pause-ext-their-side.jpg" width="815" height="945" loading="lazy" alt="A Pause card labeled Their side. It reads: The AI only heard your side, and AI tends to agree with whoever is talking to it. Want help seeing how this might look to them? Then try the answer on someone who knows you both. Buttons: Help me see their side, How could I repair this?, and Not now."><figcaption><b>Their side</b>After a student vents about a friend, Pause asks how it might look to the friend, then points them back to the people who know them both.</figcaption></figure>
+    </div>
+    <div class="shots shots-2">
+      <figure><img src="pause-ext-popup.jpg" width="640" height="885" loading="lazy" alt="The Pause toolbar popup. A sticker book shows 4 of 8 stickers earned: My take, Receipts, Both sides and Checked in."><figcaption><b>Sticker book</b>Students earn stickers for the habits they practice. Their counts stay on their own device, and they choose whether to share them.</figcaption></figure>
+      <figure><img src="pause-ext-experiments.jpg" width="1800" height="1012" loading="lazy" alt="The Pause Quick experiments page, titled Test your AI. Takes about a minute each. It shows a grid of short activities, like The hype test, Reframe it and Receipts check, students can try with any AI tool, each with buttons to try it in ChatGPT, Claude or Gemini."><figcaption><b>Quick experiments</b>Short activities students can try with any AI tool, on their own or in class, to see how it responds to the way they ask.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -382,14 +419,14 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
     </figure>
   </div>
 </section>
-<section class="band yband">
+<section class="band yband" id="families">
   <div class="wrap split" style="align-items:center">
     <h2>Families are part of Pause.</h2>
     <div><p>Much of students' AI use happens at home. Every Pause pilot includes a family night where students share what they made and families get conversation starters for talking about AI at home.</p>
     <p style="margin:0">We don't offer monitoring or chat transcripts. We believe young people build better judgment when they're trusted to practice it, with caring adults close by.</p></div>
   </div>
 </section>
-<section class="band">
+<section class="band" id="partners">
   <div class="wrap split">
     <div><h2>Built with schools and communities, not for them</h2>
       <p class="sub" style="margin-top:14px">We're still building the curriculum, and we want to shape the format with the schools, community groups and partners who use it.</p></div>
@@ -423,8 +460,8 @@ page('pause.html', "Pause | You Aren't Alone Project", phero(
       <p>We'll help you find the funds, from teacher grants and existing SEL budgets to California's $1 billion a year in ongoing community schools funding and the one-time $5 billion Student Support and Professional Development Discretionary Block Grant (<a href="{REPORT}">Brookings</a>, p. 45).</p>
       <p>We ask for a curious teacher or staff partner, honest feedback, short anonymous surveys at the start and end, and a few students who want to help design it.</p>
       <p>Run a youth or community program? Pause can work there too. Get in touch and we'll talk through what fits your group.</p>
-      <div class="row"><a class="btn" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="files/Pause-one-pager-Letter.pdf">One-pager (PDF)</a></div>
-      <p class="note" style="margin-top:16px">Questions? Reach Chelsea Borruano, founder and executive director, at chelsea@youarentaloneproject.com.</p>
+      <div class="row"><a class="btn" href="https://calendly.com/chelsea-borruano/30min">Book a time to talk</a><a class="btn alt" href="mailto:chelsea@youarentaloneproject.com?subject=Pause">Email Chelsea</a></div>
+      <p class="note" style="margin-top:16px">Questions? Reach Chelsea Borruano, founder and executive director, at <a href="mailto:chelsea@youarentaloneproject.com?subject=Pause">chelsea@youarentaloneproject.com</a>.</p>
     </div>
     <div class="panel">
       <h3>Evidence and impact</h3>

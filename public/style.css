@@ -187,6 +187,24 @@ nav>a[aria-current],.drop summary[data-on]{text-decoration:underline;text-decora
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}.faq-head{position:static}}
 .parts{display:grid;gap:16px}
 .lead-photo{object-position:50% 46%}
+.pagenav{display:block;margin-left:0;font-size:15px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,65px));z-index:9;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.pagenav ul{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.pagenav ul::-webkit-scrollbar{display:none}
+.pagenav a{display:block;padding:12px 12px 9px;white-space:nowrap;font-size:15px;font-weight:500;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent}
+.pagenav li{flex:none}
+.pagenav li:first-child a{padding-left:0}
+.pagenav a:hover,.pagenav a[aria-current]{color:var(--ink);border-bottom-color:var(--y)}
+.pagenav~section[id]{scroll-margin-top:calc(var(--hh,65px) + 52px)}
+.dark .shots img{border-color:#2a2826}
+.dark .shots figcaption{color:#b4b2ab}
+.dark .shots figcaption b{color:#f3f1ea}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin:0}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+.shots figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--mute)}
+.shots figcaption b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.shots-2{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);margin-top:clamp(28px,4vw,48px);align-items:start}
+@media(max-width:860px){.shots,.shots-2{grid-template-columns:minmax(0,1fr)}.shots figure{max-width:440px}.shots-2 figure+figure{max-width:none}}
 .fit{display:grid;gap:0}
 .fit-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-top:1px solid var(--line)}
 .fit-row h3{font-size:20px;line-height:1.25}
